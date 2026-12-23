@@ -222,7 +222,46 @@ p { margin: 0 0 1rem; }
 }
 
 .hero-overlay {
-  background: linear-gradient(rgba(14, 26, 34, 0.42), rgba(14, 26, 34, 0.55));
+  background: linear-gradient(rgba(14, 26, 34, 0.58), rgba(14, 26, 34, 0.7));
+}
+
+.trust-bar {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.trust-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 1.15rem;
+  padding: 0.85rem 0;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.trust-bar-inner span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.trust-bar-inner span + span::before {
+  content: "·";
+  margin-right: 1.15rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 700px) {
+  .trust-bar-inner {
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 0;
+  }
+
+  .trust-bar-inner span + span::before {
+    display: none;
+  }
 }
 
 .hero-content {
@@ -308,6 +347,14 @@ p { margin: 0 0 1rem; }
   border-radius: var(--radius);
 }
 
+.gallery figcaption {
+  margin: 0.4rem 0.1rem 0.15rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
 .faq-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -354,6 +401,70 @@ p { margin: 0 0 1rem; }
 
 .faq-list details p {
   margin: 0.75rem 0 0.25rem;
+}
+
+.reviews-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.reviews-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 0 0.85rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: #e8f6fc;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.reviews-link {
+  font-weight: 700;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.review-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.15rem 1.2rem 1.2rem;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin: 0 0 0.25rem;
+  color: var(--navy);
+}
+
+.review-meta span {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.92rem;
+}
+
+.review-source {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.review-card blockquote {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.55;
+  overflow-wrap: break-word;
 }
 
 .estimate-layout {
@@ -569,7 +680,19 @@ p { margin: 0 0 1rem; }
 
   .gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem;
+    gap: 0.85rem 0.65rem;
+  }
+
+  .gallery figcaption {
+    font-size: 0.78rem;
+  }
+
+  .review-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-bar-inner {
+    font-size: 0.9rem;
   }
 
   .section {
